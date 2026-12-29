@@ -6,6 +6,15 @@
 
 **An independent, free, and open-source (Apache 2.0) utility built with a security-first architecture to help legal owners of Xiaomi, Redmi, and POCO devices complete international mobile phone verification and obtain their official Mi Unlock session for Termux (`miunlock-ng`).**
 
+> [!TIP]
+> ### Download APK & Quick Start (3 Steps)
+>
+> **Direct APK Download:** **[Download `miunlock-auth-companion.apk` (v2.0.0)](https://github.com/FreddyRamirez202/miunlock-auth-companion/releases/download/v2.0.0/miunlock-auth-companion.apk)** · **[All Releases & `SHA256SUMS.txt`](https://github.com/FreddyRamirez202/miunlock-auth-companion/releases/latest)**
+>
+> 1. **Download & install** `miunlock-auth-companion.apk` from Releases on your Android phone.
+> 2. **Open the app**, sign in with your **Xiaomi account** or **Google**, and enter/verify your mobile phone number via official SMS (`checkSafePhone=true`, any country or region).
+> 3. **Done!** If you only needed to link your phone number to your Xiaomi account, tap **Close session** (`Cerrar sesión`). If you are unlocking with Termux, tap **Copy session for Termux** (`Copiar sesión para Termux`).
+
 ---
 
 ## Sole and Clear Purpose

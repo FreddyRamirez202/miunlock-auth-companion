@@ -6,6 +6,15 @@
 
 **一款独立、免费且开源（Apache 2.0）的安全优先实用工具，旨在帮助小米（Xiaomi）、红米（Redmi）及 POCO 设备的合法所有者完成国际手机号验证，并获取适用于 Termux（`miunlock-ng`）的官方小米解锁（Mi Unlock）会话。**
 
+> [!TIP]
+> ### 下载 APK 与快速开始（仅需 3 步）
+>
+> **APK 直接下载：** **[立即下载 `miunlock-auth-companion.apk` (v2.0.0)](https://github.com/FreddyRamirez202/miunlock-auth-companion/releases/download/v2.0.0/miunlock-auth-companion.apk)** · **[Releases 页面与 `SHA256SUMS.txt` 校验](https://github.com/FreddyRamirez202/miunlock-auth-companion/releases/latest)**
+>
+> 1. **下载并安装**：从 Releases 下载 `miunlock-auth-companion.apk` 并安装到你的 Android 手机上。
+> 2. **登录并验证手机号**：打开应用，使用**小米账号**或 **Google 账号**登录，并通过官方短信输入并验证你的手机号码（`checkSafePhone=true`，支持任意国家/地区）。
+> 3. **完成！** 如果你只是为了给小米账号绑定手机号，点击**关闭会话**（`Cerrar sesión`）即可；如果你正在使用 Termux 解锁，请点击**复制会话到 Termux**（`Copiar sesión para Termux`）。
+
 ---
 
 ## 唯一且明确的目的
