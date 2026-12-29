@@ -1,0 +1,33 @@
+MiUnlock Auth Companion (and Termux MiUnlock NG)
+Copyright 2026 Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+ATTRIBUTION NOTICE:
+This product includes concepts and protocol compatibility derived in part from:
+  - RohitVerma882/termux-miunlock (https://github.com/RohitVerma882/termux-miunlock)
+    Licensed under the Apache License, Version 2.0.
+
+NON-COMMERCIAL CONSUMER CONTRIBUTION NOTICE:
+This project is a 100% free, open-source, non-commercial utility created solely
+as a consumer contribution to help legal owners of Xiaomi devices register or
+link a verified mobile phone number (regardless of country or region) and obtain
+their official unlock session in strict compliance with Xiaomi's official
+requirements. It is provided "AS IS", without warranty of any kind.
+
+TRADEMARK & NON-AFFILIATION NOTICE:
+Xiaomi, Mi, MIUI, HyperOS, Redmi, and POCO are registered trademarks of
+Xiaomi Inc. This project is an independent open-source utility and is NOT
+affiliated with, endorsed by, sponsored by, or officially connected to
+Xiaomi Inc.
+
+STRICT COMPLIANCE NOTICE:
+This software communicates exclusively with official Xiaomi authentication and
+bootloader-unlock endpoints and strictly respects all official policies,
+including device account binding, phone number verification, regional rules,
+2FA/SMS/CAPTCHA checks, quotas, and mandatory waiting periods (7/14/30 days).
+It does not bypass, circumvent, or alter any security control enforced by Xiaomi.

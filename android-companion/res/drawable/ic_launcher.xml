@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Dark slate rounded background -->
+    <path
+        android:fillColor="#161B22"
+        android:pathData="M10,2 L38,2 A8,8 0 0,1 46,10 L46,38 A8,8 0 0,1 38,46 L10,46 A8,8 0 0,1 2,38 L2,10 A8,8 0 0,1 10,2 Z" />
+
+    <!-- Subtle orange accent ring -->
+    <path
+        android:fillColor="#FF6900"
+        android:pathData="M24,6 C14.06,6 6,14.06 6,24 C6,33.94 14.06,42 24,42 C33.94,42 42,33.94 42,24 C42,14.06 33.94,6 24,6 Z M24,9 C32.28,9 39,15.72 39,24 C39,32.28 32.28,39 24,39 C15.72,39 9,32.28 9,24 C9,15.72 15.72,9 24,9 Z" />
+
+    <!-- Open padlock shackle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,22 L18,17 C18,13.69 20.69,11 24,11 C26.76,11 29.08,12.87 29.78,15.41 L27.32,16.09 C26.91,14.61 25.58,13.5 24,13.5 C22.07,13.5 20.5,15.07 20.5,17 L20.5,22 Z" />
+
+    <!-- Padlock body -->
+    <path
+        android:fillColor="#FF6900"
+        android:pathData="M16,22 L32,22 C33.1,22 34,22.9 34,24 L34,34 C34,35.1 33.1,36 32,36 L16,36 C14.9,36 14,35.1 14,34 L14,24 C14,22.9 14.9,22 16,22 Z" />
+
+    <!-- Keyhole -->
+    <path
+        android:fillColor="#161B22"
+        android:pathData="M24,26.5 C25.1,26.5 26,27.4 26,28.5 C26,29.33 25.5,30.04 24.78,30.35 L25.3,33 L22.7,33 L23.22,30.35 C22.5,30.04 22,29.33 22,28.5 C22,27.4 22.9,26.5 24,26.5 Z" />
+
+</vector>

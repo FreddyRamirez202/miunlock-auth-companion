@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiUnlock Auth Companion</string>
+    <string name="session_overlay_title">Sesión Xiaomi lista</string>
+    <string name="session_overlay_subtitle">Cuenta: %1$s · Región: %2$s</string>
+    <string name="session_overlay_explanation">Copia la sesión para pegarla en Termux (miunlock-ng) o verifica que tu número celular esté vinculado en Xiaomi.</string>
+    <string name="btn_copy_session">Copiar sesión para Termux</string>
+    <string name="btn_bind_phone">Registrar / Vincular número celular</string>
+    <string name="btn_clear_session">Cerrar sesión</string>
+    <string name="btn_return_session">Volver a copiar sesión</string>
+    <string name="toast_copied">Sesión copiada de forma segura para Termux</string>
+    <string name="toast_cleared">Sesión, cookies y caché limpiadas</string>
+    <string name="toast_url_blocked">URL bloqueada por política de seguridad</string>
+    <string name="toast_ssl_blocked">Conexión TLS rechazada por certificado inválido</string>
+    <string name="toast_copy_failed">No se pudo copiar la sesión al portapapeles</string>
+</resources>

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Android Companion build outputs
+android-companion/build/
+
+# Local tooling / agent state
+.gemini/
+
+# Sensitive / ephemeral files & binaries (never commit!)
+*.bin
+token.bin
+*.json.secret
+.env
+*.apk
+*.jar
+*.keystore
+*.jks
