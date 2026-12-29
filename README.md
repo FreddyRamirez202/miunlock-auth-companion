@@ -1,71 +1,75 @@
+🌐 **Languages:** **English** · [中文 (简体)](docs/README.zh-CN.md) · [हिन्दी](docs/README.hi.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
+
 # MiUnlock Auth Companion
 
-**Utilidad independiente, gratuita y de código abierto (Apache 2.0) diseñada con un enfoque estricto de seguridad para ayudar a propietarios legítimos de dispositivos Xiaomi, Redmi y POCO a completar la verificación de número telefónico internacional y obtener su sesión oficial de Mi Unlock para Termux (`miunlock-ng`).**
+[![CI](https://github.com/FreddyRamirez202/miunlock-auth-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/FreddyRamirez202/miunlock-auth-companion/actions/workflows/ci.yml)
+
+**An independent, free, and open-source (Apache 2.0) utility built with a security-first architecture to help legal owners of Xiaomi, Redmi, and POCO devices complete international mobile phone verification and obtain their official Mi Unlock session for Termux (`miunlock-ng`).**
 
 ---
 
-## Propósito único y claro
+## Sole and Clear Purpose
 
-El **único propósito** de `miunlock-auth-companion` es asistir a los propietarios legítimos de dispositivos Xiaomi para:
+The **sole purpose** of `miunlock-auth-companion` is to assist legal owners of Xiaomi devices to:
 
-1. **Registrar, agregar o vincular un número de teléfono móvil verificado** en su cuenta Xiaomi —sin importar el país o la región (estándar internacional ITU-T E.164)— mediante el flujo oficial de Xiaomi (`checkSafePhone=true`), tanto iniciando sesión con credenciales de Xiaomi como con **Google Sign-In**.
-2. **Obtener limpiamente su sesión oficial de Mi Unlock** (`userId`, `passToken`, `deviceId` y región detectada) para utilizarla en Termux (`miunlock-ng`) o escritorio, cumpliendo estrictamente todos los requisitos establecidos por Xiaomi para el desbloqueo legal del bootloader.
-
----
-
-## Aporte gratuito al consumidor, sin fines de lucro y descargo de responsabilidad
-
-- **Sin fines de lucro**: este proyecto es **100% gratuito y de código abierto**, creado únicamente como un aporte a los consumidores para cumplir los requisitos oficiales que Xiaomi solicita para el desbloqueo legal de dispositivos propios. No tiene fines comerciales ni busca lucrarse de Xiaomi ni explotar sus servicios.
-- **Cumplimiento estricto**: `miunlock-auth-companion` y `miunlock-ng` interactúan exclusivamente con los servidores oficiales de Xiaomi y **no evaden ni evadirán** tiempos de espera obligatorios (7, 14 o 30 días), cuotas, vinculación de cuenta en el dispositivo, CAPTCHAs ni verificaciones 2FA/SMS.
-- **Descargo de responsabilidad (*Disclaimer*)**: este software se entrega **"TAL CUAL" (*AS IS*)**, sin garantías expresas ni implícitas, bajo la [Apache License, Version 2.0](LICENSE). Los autores y colaboradores no se hacen responsables por uso indebido, pérdida de datos (desbloquear el bootloader restablece el dispositivo de fábrica), anulación de garantía ni cambios en las políticas o APIs de Xiaomi.
-- **No afiliación**: Xiaomi, Mi, MIUI, HyperOS, Redmi y POCO son marcas registradas de Xiaomi Inc. Este proyecto es independiente y **no está afiliado, respaldado, patrocinado ni conectado oficialmente con Xiaomi Inc.**
+1. **Register, add, or link a verified mobile phone number** to their Xiaomi account — from any country or region (international ITU-T E.164 standard) — through Xiaomi's official verification flow (`checkSafePhone=true`), supporting both **Xiaomi account credentials** and **Google Sign-In**.
+2. **Cleanly obtain their official Mi Unlock session** (`userId`, `passToken`, `deviceId`, and detected region) for use in Termux (`miunlock-ng`) or desktop environments, strictly complying with all requirements established by Xiaomi for legal bootloader unlocking.
 
 ---
 
-## Garantías de seguridad
+## Non-Profit Consumer Contribution, Strict Compliance & Disclaimer
 
-La arquitectura del proyecto ha sido diseñada bajo un principio de confianza mínima y auditabilidad total:
-
-- **`FLAG_SECURE`**: la aplicación Android bloquea capturas de pantalla, grabaciones de pantalla y vistas previas en el selector de aplicaciones recientes mientras la sesión de inicio está activa.
-- **Lista blanca HTTPS estricta**: el WebView integrado permite únicamente conexiones HTTPS (puerto 443) hacia dominios oficiales verificados de Xiaomi (`account.xiaomi.com`, `account.mi.com`, `id.xiaomi.com`, `*.miui.com` de desbloqueo) y proveedores oficiales requeridos para Google Sign-In y reCAPTCHA. Bloquea downgrades HTTP, esquemas `javascript:`/`file:`/`intent:` y dominios de terceros o rastreadores.
-- **Protección del portapapeles (`EXTRA_IS_SENSITIVE`)**: al copiar la sesión JSON hacia Termux, el dato se marca con `ClipDescription.EXTRA_IS_SENSITIVE` (Android 13+) para evitar que se muestre en la vista previa del portapapeles del sistema, y la sesión se limpia de memoria y cookies al salir.
-- **Cero telemetría y cero permisos innecesarios**: la app solicita únicamente `android.permission.INTERNET`, con `usesCleartextTraffic="false"` y `allowBackup="false"`. No recolecta métricas, analíticas ni datos personales.
-- **Cero binarios opacos en Git**: este repositorio contiene exclusivamente código fuente auditable (Java/XML y Python/Bash). No se versionan archivos `.apk`, `.jar` ni almacenes de llaves (`.keystore`/`.jks`).
-- **Distribución verificable en Releases**: las compilaciones listas para instalar de `miunlock-auth-companion.apk` se publican **únicamente en GitHub Releases** acompañadas de su suma de verificación **SHA-256**, y pueden reproducirse íntegramente desde el código fuente.
-
-Para detalles completos de seguridad y reporte de vulnerabilidades, consulta [SECURITY.md](SECURITY.md).
+- **Non-Profit & Free**: This project is **100% free and open source**, created solely as a consumer contribution to help users meet the official requirements Xiaomi sets for legally unlocking devices they own. It has no commercial purpose and does not seek to profit from Xiaomi or exploit its services.
+- **Strict Compliance**: `miunlock-auth-companion` and `miunlock-ng` communicate exclusively with official Xiaomi servers and **do not and will not bypass** mandatory waiting periods (7, 14, or 30 days), quotas, device-to-account binding, CAPTCHAs, or 2FA/SMS verifications.
+- **Disclaimer**: This software is provided **"AS IS"**, without warranty of any kind, express or implied, under the [Apache License, Version 2.0](LICENSE). The authors and contributors are not responsible for misuse, data loss (unlocking the bootloader performs a factory reset), warranty voiding, or changes in Xiaomi's policies or APIs.
+- **Non-Affiliation**: Xiaomi, Mi, MIUI, HyperOS, Redmi, and POCO are registered trademarks of Xiaomi Inc. This is an independent project and is **not affiliated with, endorsed by, sponsored by, or officially connected to Xiaomi Inc.**
 
 ---
 
-## Cómo usar `miunlock-auth-companion.apk` (paso a paso)
+## Security Guarantees
 
-1. **Descarga la APK oficial** desde la sección **Releases** de [`FreddyRamirez202/miunlock-auth-companion`](https://github.com/FreddyRamirez202/miunlock-auth-companion/releases) y verifica su integridad comparando su hash `sha256sum` con el publicado en la release. *(También puedes compilarla tú mismo desde cero siguiendo la sección siguiente).*
-2. **Instala `miunlock-auth-companion.apk`** en tu teléfono Android (habilita la instalación desde la fuente elegida si Android lo solicita).
-3. **Abre MiUnlock Auth Companion**: la app abrirá directamente el portal oficial HTTPS de Xiaomi con `checkSafePhone=true`.
-4. **Inicia sesión y verifica tu número móvil**:
-   - Inicia sesión con tu **cuenta Xiaomi** o con **Google Sign-In**.
-   - Si tu cuenta aún no tiene un teléfono verificado, Xiaomi te guiará en el flujo oficial para **registrar, agregar o vincular tu número celular** (cualquier país/región en formato internacional `+código_país`) mediante código SMS.
-   - Completa cualquier verificación 2FA o CAPTCHA que solicite Xiaomi.
-5. **Copia tu sesión de forma segura**: una vez completada la autenticación oficial, la app detectará la sesión de desbloqueo y habilitará el botón para copiar el JSON de sesión protegido (`EXTRA_IS_SENSITIVE`) al portapapeles.
-6. **Pega la sesión en Termux (`miunlock-ng`)**: ejecuta `miunlock-ng login` o `miunlock-ng unlock` en Termux y pega el JSON cuando se te solicite de forma interactiva.
-7. **Limpia la sesión**: al finalizar, cierra la sesión desde la propia app para purgar cookies y datos temporales del WebView.
+The project architecture is designed around minimal trust and full auditability:
+
+- **`FLAG_SECURE`**: The Android app blocks screenshots, screen recordings, and preview thumbnails in the recent apps switcher while the sign-in session is active.
+- **Strict HTTPS Allowlist**: The embedded WebView permits only HTTPS (port 443) connections to verified official Xiaomi domains (`account.xiaomi.com`, `account.mi.com`, `id.xiaomi.com`, `*.miui.com` unlock endpoints) and official providers required for Google Sign-In and reCAPTCHA. It blocks HTTP downgrades, `javascript:`/`file:`/`intent:` schemes, and third-party domains or trackers.
+- **Clipboard Protection (`EXTRA_IS_SENSITIVE`)**: When copying the session JSON for Termux, the clipboard entry is flagged with `ClipDescription.EXTRA_IS_SENSITIVE` (Android 13+) to hide it from the system clipboard preview, and session data/cookies are cleared from memory on exit.
+- **Zero Telemetry & Minimal Permissions**: The app requests only `android.permission.INTERNET`, with `usesCleartextTraffic="false"` and `allowBackup="false"`. It collects no metrics, analytics, or personal data.
+- **Zero Opaque Binaries in Git**: This repository contains exclusively auditable source code (Java/XML and Python/Bash). No `.apk`, `.jar`, or signing keystores (`.keystore`/`.jks`) are committed to Git.
+- **Verifiable Releases**: Ready-to-install builds of `miunlock-auth-companion.apk` are distributed **exclusively via GitHub Releases** alongside their `SHA256SUMS.txt` checksums, and can be reproducibly built from source.
+
+For full security details and vulnerability reporting, see [SECURITY.md](SECURITY.md).
 
 ---
 
-## Cómo compilar `miunlock-auth-companion.apk` desde cero
+## How to Use `miunlock-auth-companion.apk` (Step by Step)
 
-No es necesario Gradle ni Android Studio; el compilador usa directamente las herramientas oficiales del Android SDK (`aapt2`, `javac`, `d8`, `zipalign` y `apksigner`).
+1. **Download the official APK** from the [Latest Release](https://github.com/FreddyRamirez202/miunlock-auth-companion/releases/latest) (`miunlock-auth-companion.apk` + `SHA256SUMS.txt`) and verify its integrity by comparing `sha256sum` against `SHA256SUMS.txt`. *(You can also build it yourself from source using the section below.)*
+2. **Install `miunlock-auth-companion.apk`** on your Android phone (enable installation from the chosen source if Android prompts you).
+3. **Open MiUnlock Auth Companion**: The app opens Xiaomi's official HTTPS sign-in portal directly with `checkSafePhone=true`.
+4. **Sign in and verify your mobile number**:
+   - Sign in with your **Xiaomi account** or **Google Sign-In**.
+   - If your account does not yet have a verified phone number, Xiaomi will guide you through the official flow to **register, add, or link your mobile number** (any country/region in international `+<country_code>` format) via SMS code.
+   - Complete any 2FA or CAPTCHA verification requested by Xiaomi.
+5. **Copy your session securely**: Once official authentication completes, the app detects the unlock session and enables the button to copy the protected session JSON (`EXTRA_IS_SENSITIVE`) to your clipboard.
+6. **Paste the session into Termux (`miunlock-ng`)**: Run `miunlock-ng login` or `miunlock-ng unlock` in Termux and paste the JSON when prompted interactively.
+7. **Clear the session**: When finished, clear/close the session from inside the app to purge WebView cookies and temporary data.
 
-### Requisitos previos
-- **JDK 17** (`JAVA_HOME` apuntando a tu instalación de JDK 17)
-- **Android SDK** (`ANDROID_HOME` con `platforms;android-34` y `build-tools;34.0.0`)
+---
 
-### Compilar y verificar
+## How to Build `miunlock-auth-companion.apk` from Source
+
+Neither Gradle nor Android Studio is required; the build script uses the official Android SDK tools directly (`aapt2`, `javac`, `d8`, `zipalign`, and `apksigner`).
+
+### Prerequisites
+- **JDK 17** (`JAVA_HOME` pointing to your JDK 17 installation)
+- **Android SDK** (`ANDROID_HOME` with `platforms;android-34` and `build-tools;34.0.0`)
+
+### Build and Verify
 ```bash
 git clone https://github.com/FreddyRamirez202/miunlock-auth-companion.git
 cd miunlock-auth-companion
 
-# 1. Ejecutar las pruebas unitarias de la política de seguridad y extracción de sesión:
+# 1. Run unit tests for the security policy and session extractor:
 mkdir -p android-companion/build/test-classes
 javac --release 11 -encoding UTF-8 -d android-companion/build/test-classes \
   android-companion/src/com/miunlockng/companion/SecurityPolicy.java \
@@ -73,39 +77,39 @@ javac --release 11 -encoding UTF-8 -d android-companion/build/test-classes \
   android-companion/tests/CompanionUnitTest.java
 java -cp android-companion/build/test-classes CompanionUnitTest
 
-# 2. Compilar, alinear, firmar y verificar la APK:
+# 2. Compile, align, sign, and verify the APK:
 ./android-companion/build-apk.sh
 ```
 
-La APK generada y verificada con `apksigner verify --verbose` quedará en:
-`android-companion/build/miunlock-auth-companion.apk` (ruta ignorada por `.gitignore`), junto con su huella **SHA-256** impresa en consola.
+The built APK, verified with `apksigner verify --verbose`, is placed at:
+`android-companion/build/miunlock-auth-companion.apk` (ignored by `.gitignore`), with its **SHA-256** digest printed to the console.
 
 ---
 
-## Cliente Python para Termux y escritorio (`miunlock-ng`)
+## Python Client for Termux & Desktop (`miunlock-ng`)
 
-El repositorio incluye también el cliente 100% Python puro `miunlock-ng` para interactuar con el dispositivo en modo Fastboot desde Termux (Android + USB OTG) o desde escritorio (Linux, macOS y Windows).
+This repository also includes the 100% pure-Python `miunlock-ng` client to interact with your device in Fastboot mode from Termux (Android + USB OTG) or desktop (Linux, macOS, and Windows).
 
-### Instalación en Termux (Android + USB OTG)
+### Installation on Termux (Android + USB OTG)
 
-1. Instala **Termux** y **Termux:API** desde [F-Droid](https://f-droid.org/).
-2. Clona el repositorio y ejecuta el instalador:
+1. Install **Termux** and **Termux:API** from [F-Droid](https://f-droid.org/).
+2. Clone the repository and run the setup script:
 
 ```bash
 git clone https://github.com/FreddyRamirez202/miunlock-auth-companion.git
 cd miunlock-auth-companion
 chmod +x setup.sh
 
-# Instalación interactiva (pedirá confirmación explícita para termux-adb/termux-fastboot):
+# Interactive setup (will ask for explicit confirmation for termux-adb/termux-fastboot):
 ./setup.sh
 
-# O confirmando directamente la instalación de termux-adb para USB OTG:
+# Or directly confirm installing termux-adb for USB OTG:
 ./setup.sh --install-termux-adb
 ```
 
-### Instalación en escritorio (Linux, macOS y Windows)
+### Installation on Desktop (Linux, macOS & Windows)
 
-Requisitos: **Python >= 3.9** y **`fastboot`** (`android-tools-fastboot` / `android-platform-tools`).
+Prerequisites: **Python >= 3.9** and **`fastboot`** (`android-tools-fastboot` / `android-platform-tools`).
 
 ```bash
 # Linux / macOS
@@ -125,40 +129,40 @@ python -m venv .venv
 pip install -e .
 ```
 
-### Comandos principales de `miunlock-ng`
+### Main `miunlock-ng` Commands
 
-> **Advertencia**: desbloquear el bootloader **borra todos los datos del dispositivo** (restablecimiento de fábrica). Haz una copia de seguridad completa antes de continuar.
+> **Warning**: Unlocking the bootloader **erases all data on the device** (factory reset). Make a complete backup before continuing.
 
 ```bash
-# 1. Validar tu número celular internacional (ITU-T E.164, entrada interactiva):
+# 1. Validate your international mobile number (ITU-T E.164, interactive prompt):
 miunlock-ng phone-check
 
-# 2. Comprobar el dispositivo conectado en modo Fastboot (Volumen Abajo + Encendido):
+# 2. Check the connected device in Fastboot mode (Volume Down + Power):
 miunlock-ng device-info
 
-# 3. Iniciar sesión (recomendado: --method browser usando la sesión de MiUnlock Auth Companion):
+# 3. Sign in (recommended: --method browser using the session from MiUnlock Auth Companion):
 miunlock-ng login --region auto --method browser
 
-# 4. Simulación segura antes de desbloquear (consulta elegibilidad sin modificar el bootloader):
+# 4. Safe dry run before unlocking (checks eligibility without modifying the bootloader):
 miunlock-ng unlock --region auto --dry-run
 
-# 5. Ejecutar el desbloqueo oficial del bootloader:
+# 5. Execute the official bootloader unlock:
 miunlock-ng unlock --region auto
 ```
 
-Opciones útiles:
-- `--method {browser,credentials}`: método de autenticación (`browser` por defecto; `credentials` para entrada interactiva con `getpass`).
-- `--region {auto,global,europe,india,russia,china}`: servidor regional oficial de Xiaomi.
-- `--dry-run`: verifica la elegibilidad en `/api/v3/ahaUnlock` omitiendo `fastboot stage` y `fastboot oem unlock`.
-- `--debug`: salida detallada con redacción automática de contraseñas, tokens y números telefónicos.
+Useful options:
+- `--method {browser,credentials}`: Authentication method (`browser` by default; `credentials` for interactive `getpass` input).
+- `--region {auto,global,europe,india,russia,china}`: Official Xiaomi regional server.
+- `--dry-run`: Verifies eligibility against `/api/v3/ahaUnlock` while skipping `fastboot stage` and `fastboot oem unlock`.
+- `--debug`: Verbose output with automatic redaction of passwords, tokens, and phone numbers.
 
-### Manejo de errores comunes de Xiaomi
-- **Error `20041` (sin número telefónico verificado)**: abre `miunlock-auth-companion.apk` o accede a `https://account.xiaomi.com/pass/auth/security/home` para vincular y verificar tu número móvil por SMS.
-- **Error `20045` (desajuste regional)**: especifica la región correcta de tu cuenta mediante `--region` (`global`, `europe`, `india`, `russia`, `china`).
+### Common Xiaomi Error Codes
+- **Error `20041` (no verified phone number)**: Open `miunlock-auth-companion.apk` or visit `https://account.xiaomi.com/pass/auth/security/home` to link and verify your mobile number via SMS.
+- **Error `20045` (region mismatch)**: Specify your account's correct region with `--region` (`global`, `europe`, `india`, `russia`, `china`).
 
 ---
 
-## Pruebas automatizadas
+## Automated Tests
 
 ```bash
 pip install -e ".[dev]"
@@ -167,6 +171,6 @@ pytest -v
 
 ---
 
-## Licencia y atribución
+## License and Attribution
 
-- Distribuido bajo la **Apache License, Version 2.0**. Consulta [LICENSE](LICENSE) y [NOTICE](NOTICE) para los avisos legales y de atribución completos.
+- Distributed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for full legal notices and attribution.
